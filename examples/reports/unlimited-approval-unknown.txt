@@ -1,0 +1,19 @@
+Verdict: WARN
+Severity: HIGH
+
+Decoded action:
+  approve(address,uint256)
+  Selector: 0x095ea7b3
+  Category: erc20_approve
+
+Parameters:
+  spender (address) = 0x2222222222222222222222222222222222222222
+  amount (uint256) = 115792089237316195423570985008687907853269984665640564039457584007913129639935
+
+Findings:
+  [HIGH] Unlimited ERC20 approval
+    Rule: erc20-approve-unlimited
+    Approves unlimited token allowance to 0x2222222222222222222222222222222222222222.
+    Recommendation: Use exact approval amount, or trust the spender in policy if expected.
+
+Note: txguard does not replace simulation, audit, or wallet-level security checks.

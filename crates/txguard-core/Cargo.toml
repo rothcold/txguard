@@ -1,0 +1,10 @@
+[package]
+name = "txguard-core"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "txguard_core"
+path = "src/lib.rs"
+
+[dependencies]

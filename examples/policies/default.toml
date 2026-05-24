@@ -1,0 +1,28 @@
+[project]
+name = "txguard-example"
+default_chain = "base"
+
+[defaults]
+unknown_selector_verdict = "review_required"
+unknown_target_verdict = "warn"
+allow_unlimited_approval_to_trusted = true
+allow_unlimited_approval_to_unknown = false
+
+[trusted_addresses]
+"0x1111111111111111111111111111111111111111" = "Uniswap Permit2"
+"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" = "Example Token"
+
+[blocked_addresses]
+"0x3333333333333333333333333333333333333333" = "Known malicious spender"
+
+[limits]
+max_native_value_wei = "1000000000000000000"
+
+[rules]
+block_blocked_address = true
+warn_unknown_selector = true
+warn_unknown_target = true
+warn_erc20_unlimited_approval = true
+warn_erc721_approval_for_all = true
+block_proxy_upgrade = false
+block_ownership_transfer = false

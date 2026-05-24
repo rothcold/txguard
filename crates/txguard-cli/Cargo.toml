@@ -1,0 +1,11 @@
+[package]
+name = "txguard"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "txguard"
+path = "src/main.rs"
+
+[dependencies]
+txguard-core = { path = "../txguard-core" }

@@ -1,0 +1,18 @@
+Verdict: REVIEW_REQUIRED
+Severity: MEDIUM
+
+Findings:
+  [MEDIUM] Unknown selector
+    Rule: unknown-selector
+    txguard cannot decode selector 0x12345678 without ABI.
+    Recommendation: Provide --abi or review this transaction with a simulator before signing.
+  [LOW] Unknown target address
+    Rule: unknown-target
+    The transaction target is not in trusted_addresses or blocked_addresses.
+    Recommendation: Add the target to the address book if it is expected and trusted.
+  [MEDIUM] Native value transfer
+    Rule: native-value-transfer
+    Transaction sends 1 wei of native value.
+    Recommendation: Confirm the native value amount is intended.
+
+Note: txguard does not replace simulation, audit, or wallet-level security checks.

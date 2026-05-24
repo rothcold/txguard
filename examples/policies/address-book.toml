@@ -1,0 +1,6 @@
+[trusted_addresses]
+"0x1111111111111111111111111111111111111111" = "Uniswap Permit2"
+"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" = "Example Token"
+
+[blocked_addresses]
+"0x3333333333333333333333333333333333333333" = "Known malicious spender"
