@@ -699,11 +699,9 @@ pub fn parse_policy_toml(input: &str) -> Result<Policy, PolicyError> {
                 address: Address::parse(&key)?,
                 label: parse_string_value(&key, value)?,
             }),
-            "limits" => {
-                if key == "max_native_value_wei" {
-                    policy.limits.max_native_value_wei =
-                        Some(U256::from_decimal_str(&parse_string_value(&key, value)?)?);
-                }
+            "limits" if key == "max_native_value_wei" => {
+                policy.limits.max_native_value_wei =
+                    Some(U256::from_decimal_str(&parse_string_value(&key, value)?)?);
             }
             "rules" => match key.as_str() {
                 "block_blocked_address" => {
